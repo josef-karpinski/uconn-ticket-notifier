@@ -24,11 +24,11 @@ provider "aws" {
 }
 
 locals {
-  sender_email      = coalesce(var.sender_email, var.email)
+  sender_email      = coalesce(var.sender_email, var.recipient_email)
   config_param_name = "/${var.project_name}/config"
   state_param_name  = "/${var.project_name}/state"
   lambda_zip_path   = "${path.module}/${var.project_name}-lambda.zip"
-  email_identities  = toset(distinct([var.email, local.sender_email]))
+  email_identities  = toset(distinct([var.recipient_email, local.sender_email]))
 }
 
 data "archive_file" "lambda_zip" {
@@ -137,7 +137,7 @@ resource "aws_lambda_function" "checker" {
     variables = {
       CONFIG_PARAMETER_NAME       = aws_ssm_parameter.config.name
       STATE_PARAMETER_NAME        = aws_ssm_parameter.state.name
-      NOTIFICATION_EMAIL          = var.email
+      NOTIFICATION_EMAIL          = var.recipient_email
       SES_SOURCE_EMAIL            = local.sender_email
       TOKEN_REFRESH_AFTER_SECONDS = tostring(var.token_refresh_after_seconds)
       BBS_URL                     = var.bbs_url

@@ -27,8 +27,8 @@ cp infra/example.tfvars infra/terraform.tfvars
    Add:
    - your UConn login email
    - your UConn login password
-   - the email address you want notifications sent to
    - the sender email for SES
+   - the recipient email you want notifications sent to
 
 4. Deploy it:
 

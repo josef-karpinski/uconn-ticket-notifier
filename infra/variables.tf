@@ -21,14 +21,14 @@ variable "login_password" {
   sensitive   = true
 }
 
-variable "email" {
+variable "recipient_email" {
   type        = string
   description = "Notification email address."
 }
 
 variable "sender_email" {
   type        = string
-  description = "SES source email. Defaults to email when null."
+  description = "SES source email. Defaults to recipient_email when null."
   default     = null
   nullable    = true
 }
